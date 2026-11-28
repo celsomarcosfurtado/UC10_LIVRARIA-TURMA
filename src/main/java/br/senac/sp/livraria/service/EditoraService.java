@@ -4,6 +4,8 @@ import br.senac.sp.livraria.model.Editora;
 import br.senac.sp.livraria.repository.EditoraRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class EditoraService {
 
@@ -15,6 +17,10 @@ public class EditoraService {
 
     public Editora salvar(Editora editora){
         return editoraRepository.save(editora);
+    }
+
+    public List<Editora> listarEditoras(){
+        return editoraRepository.findAll();
     }
 
 }
