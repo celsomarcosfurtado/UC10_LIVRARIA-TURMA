@@ -2,13 +2,11 @@ package br.senac.sp.livraria.service;
 
 import br.senac.sp.livraria.model.Livro;
 import br.senac.sp.livraria.repository.LivroRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import tools.jackson.databind.ext.jdk8.OptionalDoubleDeserializer;
-
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
 public class LivroService {
@@ -23,8 +21,8 @@ public class LivroService {
         return livroRepository.save(livro);
     }
 
-    public List<Livro> listarLivros(){
-        return livroRepository.findAll();
+    public Page<Livro> listarLivros(Pageable paginacao){
+        return livroRepository.findAll(paginacao);
     }
 
     public Optional<Livro> buscarPorId(int id){
