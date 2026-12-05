@@ -1,5 +1,7 @@
 package br.senac.sp.livraria.controller;
 
+import br.senac.sp.livraria.dto.request.LivroRequestDTO;
+import br.senac.sp.livraria.dto.response.LivroResponseDTO;
 import br.senac.sp.livraria.model.Livro;
 import br.senac.sp.livraria.service.LivroService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -52,10 +54,13 @@ public class LivroController {
                     )
             }
     )
-    public ResponseEntity<Livro> salvar(@Valid @RequestBody Livro livro) {
-        System.out.println("Endpoint chamado...");
-        Livro novoLivro = livroService.salvar(livro);
+    public ResponseEntity<LivroResponseDTO> salvar(
+            @Valid
+            @RequestBody LivroRequestDTO livroRequestDTO) {
+
+        LivroResponseDTO novoLivro = livroService.salvar(livroRequestDTO);
         return ResponseEntity.status(201).body(novoLivro);
+
     }
 
     @GetMapping
@@ -65,14 +70,9 @@ public class LivroController {
     }
 
     @GetMapping("/{codigo}")
-    public ResponseEntity<Livro> buscarPorId(@PathVariable("codigo") int id) {
-        Optional<Livro> livroEncontrado = livroService.buscarPorId(id);
-
-        if (livroEncontrado.isPresent()) {
-            return ResponseEntity.ok(livroEncontrado.get());
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<LivroResponseDTO> buscarPorId(@PathVariable("codigo") int id) {
+        LivroResponseDTO livroEncontrado = livroService.buscarPorId(id);
+        return ResponseEntity.ok(livroEncontrado);
     }
 
     @GetMapping("/ano-edicao")
